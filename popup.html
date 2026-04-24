@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f23;
+      color: #f1f5f9;
+    }
+    .container { padding: 20px; }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #6366f1;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .btn:hover { background: #818cf8; }
+    .instructions {
+      background: #16213e;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .footer {
+      text-align: center;
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎙️ YTextension</h1>
+    </div>
+    <button class="btn" id="startBtn">📺 Open Transcription Tab</button>
+    <div class="instructions">
+      <strong>How to use:</strong><br>
+      1. Run START.bat (keep open)<br>
+      2. Click button to open tab<br>
+      3. Click "Start Recording"<br>
+      4. Select tab with audio<br>
+      5. Check "Share tab audio"<br>
+      6. Done! Transcription appears
+    </div>
+    <div class="footer">100% Private • Uses Chrome Speech API</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

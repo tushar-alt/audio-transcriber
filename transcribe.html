@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>YTextension - Whisper Transcription</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f23;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #94a3b8;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #1a1a2e;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .status-bar.recording {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .pulse.recording {
+      background: #ef4444;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-start {
+      background: #6366f1;
+      color: white;
+    }
+
+    .btn-start:hover { background: #818cf8; }
+
+    .btn-stop {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-stop:hover { background: #f87171; }
+
+    .btn:disabled {
+      background: #3a3a5e;
+      cursor: not-allowed;
+    }
+
+    .transcript-box {
+      background: #16213e;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 400px;
+      max-height: 600px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .transcript-box h2 {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .transcript-content {
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .transcript-content .time {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-right: 8px;
+    }
+
+    .transcript-placeholder {
+      color: #64748b;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .actions button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1a1a2e;
+      color: #94a3b8;
+      transition: all 0.2s;
+    }
+
+    .actions button:hover {
+      background: #2a2a4e;
+      color: #f1f5f9;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      margin-top: 20px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1a2e; }
+    ::-webkit-scrollbar-thumb { background: #2a2a4e; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎙️ YTextension</h1>
+      <p>Real-time transcription - Direct tab audio capture</p>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <div class="pulse" id="pulse"></div>
+      <span id="statusText">Ready - Click Start to begin</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="startBtn">▶️ Start Recording</button>
+      <button class="btn btn-stop" id="stopBtn" style="display: none;">⏹️ Stop</button>
+    </div>
+
+    <div class="transcript-box">
+      <h2>📝 Live Transcription</h2>
+      <div class="transcript-content" id="transcriptContent">
+        <div class="transcript-placeholder">
+          Click "Start Recording" and play audio through your speakers...
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn">📋 Copy All</button>
+      <button id="saveBtn">💾 Save as File</button>
+      <button id="clearBtn">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    🔒 100% Private • Audio processed locally by Chrome • Powered by Web Speech API
+  </div>
+
+  <script type="module" src="transcribe.js"></script>
+</body>
+</html>

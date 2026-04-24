@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+python/
+python.zip
+get-pip.py
+
+# Models
+models/
+
+# ffmpeg
+ffmpeg.exe
+ffmpeg.zip
+ffmpeg_*.zip
+ffmpeg_temp/
+
+# Large JS libraries (downloaded on first run)
+transformers.min.js
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
