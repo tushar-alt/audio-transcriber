@@ -1,18 +1,38 @@
 """
 YTextension Transcription Server - WebSocket Version
-Continuous streaming, no word cutting
+=====================================================
+
+This server provides real-time audio transcription using the Vosk offline
+speech recognition engine. It accepts audio data via WebSocket connections
+and returns transcribed text in real-time.
+
+Features:
+- 100% offline processing (no cloud required)
+- WebSocket-based for low-latency streaming
+- Automatic model download on first run
+- Supports multiple concurrent clients
+
+Usage:
+    python vosk-server.py
+
+The server will start on ws://localhost:2700
+
+Dependencies:
+    pip install vosk websockets
+
+Author: tushar-alt
+License: MIT
 """
+
 import os
 import sys
 import json
 import zipfile
-import subprocess
 import tempfile
 import wave
 import asyncio
 import websockets
 from pathlib import Path
-from io import BytesIO
 
 try:
     from vosk import Model, KaldiRecognizer
@@ -20,14 +40,16 @@ except ImportError:
     print("\nVosk not installed! Run START.bat first.")
     sys.exit(1)
 
-MODEL_DIR = Path(__file__).parent / "models"
-MODEL_NAME = "vosk-model-small-en-us-0.15"
-MODEL_URL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
-sample_rate = 16000
-model = None
+# ── Configuration ─────────────────────────────────────────────────────────────
+# Model settings - using the small English model for fast download and processing
+MODEL_DIR = Path(__file__).parent / "models"           # Local model storage directory
+MODEL_NAME = "vosk-model-small-en-us-0.15"             # Model folder name
+MODEL_URL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"  # Download URL
+sample_rate = 16000                                     # Audio sample rate (16kHz)
 
-# Buffer for accumulating audio
-audio_buffers = {}
+# ── Global State ──────────────────────────────────────────────────────────────
+model = None                    # Vosk model instance (loaded on startup)
+audio_buffers = {}              # Per-client audio accumulation buffers
 
 async def setup_model():
     """Download and load the Vosk model."""

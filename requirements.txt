@@ -1,0 +1,5 @@
+# Audio Transcriber - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+vosk>=0.3.45
+websockets>=12.0
